@@ -1,28 +1,28 @@
 class Victoriametrics < Formula
   desc "Cost-effective and scalable monitoring solution and time series database"
   homepage "https://victoriametrics.com/"
-  version "1.156.0"
+  version "1.158.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/victoria-metrics-darwin-arm64-v#{version}.tar.gz"
-      sha256 "a58cabb5d94ad0ac9409d45fe61f9ada670824ae794b8a8d8e76c3a91f81bac3"
+      sha256 "80f6fb9282ad51359733083c39f81f8bbe8e169a9227ff07214217ecb13ae330"
     end
     on_intel do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/victoria-metrics-darwin-amd64-v#{version}.tar.gz"
-      sha256 "8b41dec3becfbf202f935498def9c735f19c3ed920a058311fec5ba9715fe9b9"
+      sha256 "a192f810242a3d8d50c16c8a610d020dd2ba53ae54660a24ec170976c6b3f78d"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/victoria-metrics-linux-arm64-v#{version}.tar.gz"
-      sha256 "f777110b232bfdf435556c57d0896716e27000afafe969c4eb08852352dceb7d"
+      sha256 "e3ae7b253a1b949e3e37c8eec70b97e7d767e9a09974a83b28e2ec72381729aa"
     end
     on_intel do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/victoria-metrics-linux-amd64-v#{version}.tar.gz"
-      sha256 "54409ea381db0316f0bf6f242c718bc498085eb1eb37520b73526e6d86891601"
+      sha256 "e79ed8a7f4c83d5ec11f14e701120ed79d6724a8d613b82c3bcc1505edb0c311"
     end
   end
 
