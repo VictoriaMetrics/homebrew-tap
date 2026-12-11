@@ -1,28 +1,28 @@
 class Victorialogs < Formula
   desc "Fast and easy to use database for logs"
   homepage "https://docs.victoriametrics.com/victorialogs/"
-  version "1.54.0"
+  version "1.56.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/VictoriaMetrics/VictoriaLogs/releases/download/v#{version}/victoria-logs-darwin-arm64-v#{version}.tar.gz"
-      sha256 "d6ed3199cc7cb435efb16e4e9cc3357b8737bbe96dad176d3226113ce9f6dec6"
+      sha256 "ca7c91900283cc90fd8c0fdec1fd10db28bb69ba3886ec2aa4df859c71ce14ff"
     end
     on_intel do
       url "https://github.com/VictoriaMetrics/VictoriaLogs/releases/download/v#{version}/victoria-logs-darwin-amd64-v#{version}.tar.gz"
-      sha256 "73987e8365393dbd05f7195316b3f4915844f8f4455ffc675dba02e881a001d7"
+      sha256 "559ac814fe017627ae46bb00f0f766fd1109da41b5b2b6f915ea0606f2e42f7a"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/VictoriaMetrics/VictoriaLogs/releases/download/v#{version}/victoria-logs-linux-arm64-v#{version}.tar.gz"
-      sha256 "f6c4eb5bc4e2ec5a70c75f670f038122eed907b7e635b66497e80d38956561fa"
+      sha256 "1d710c5b883408179bc849cfa9e34438de7655ed5e9760b1171aa050f7c8eb3e"
     end
     on_intel do
       url "https://github.com/VictoriaMetrics/VictoriaLogs/releases/download/v#{version}/victoria-logs-linux-amd64-v#{version}.tar.gz"
-      sha256 "739e78c82294520b6079bc8a6ae32a1f9fb95a543092929a53a2fe9ab7383016"
+      sha256 "6b6dd5d6a19ea0402d1919a5326061b17203612b6d393574c4458920d179a69f"
     end
   end
 
