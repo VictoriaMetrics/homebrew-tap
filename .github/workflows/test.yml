@@ -172,4 +172,7 @@ jobs:
           exit "$status"
 
       - name: Style
+        # The result does not depend on the platform, and Intel macOS has no shellcheck
+        # bottle any more, so one runner is enough.
+        if: matrix.os == 'ubuntu-latest'
         run: brew style victoriametrics/tap
