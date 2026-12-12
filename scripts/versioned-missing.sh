@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# The functions called in command substitutions return their own status.
+# shellcheck disable=SC2311
 # Print "<formula> <X.Y.Z>" for every upstream release that qualifies for a versioned
 # formula but has no Formula/<formula>@<X.Y.Z>.rb yet and is not excluded.
 #
@@ -19,7 +21,8 @@
 
 set -euo pipefail
 
-usage() {
+usage()
+{
   echo "usage: $0 --repo <owner/repo> --pairs \"<formula>:<prefix> ...\" [--exclude-version <X.Y.Z>]" >&2
   exit 2
 }
@@ -49,7 +52,8 @@ root=${VERSIONED_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 anchor=${VERSIONED_ANCHOR:-2025-08-01}
 
 # Data lines of a list file: comments and blank lines dropped.
-data_lines() {
+data_lines()
+{
   [[ -f "$1" ]] || return 0
   grep -vE '^[[:space:]]*(#|$)' "$1" || true
 }
@@ -88,12 +92,12 @@ excluded=$(data_lines "${root}/versioned/exclude.txt" | awk '{ print $1 }')
 
 for v in ${versions}
 do
-  [[ "${v}" = "${exclude_version}" ]] && continue
+  [[ "${v}" == "${exclude_version}" ]] && continue
   for pair in ${pairs}
   do
     f=${pair%%:*}
     [[ -e "${root}/Formula/${f}@${v}.rb" ]] && continue
-    printf '%s\n' "${excluded}" | grep -qxF -- "${f}@${v}" && continue
+    grep -qxF -- "${f}@${v}" <<<"${excluded}" && continue
     printf '%s %s\n' "${f}" "${v}"
   done
 done

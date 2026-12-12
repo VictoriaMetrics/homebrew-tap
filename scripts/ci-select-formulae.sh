@@ -25,7 +25,8 @@ case "${scope}" in
     ;;
 esac
 
-names() {
+names()
+{
   local f
   while IFS= read -r f
   do
@@ -35,7 +36,7 @@ names() {
 }
 
 {
-  if [[ "${scope}" = all ]]
+  if [[ "${scope}" == all ]]
   then
     for f in Formula/*.rb; do echo "${f}"; done
   else

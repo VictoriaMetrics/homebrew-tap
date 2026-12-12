@@ -40,7 +40,7 @@ jobs:
       - name: Tap this checkout
         # setup-homebrew already links the checkout as the tap on Linux; tap only when absent
         run: |
-          brew tap | grep -q '^victoriametrics/tap$' || brew tap victoriametrics/tap "$GITHUB_WORKSPACE"
+          grep -q '^victoriametrics/tap$' < <(brew tap) || brew tap victoriametrics/tap "$GITHUB_WORKSPACE"
           # Newer Homebrew refuses to load formulae from an untrusted tap, e.g. for `brew --cache`
           # before install; older runners lack the command.
           if brew help trust >/dev/null 2>&1; then
