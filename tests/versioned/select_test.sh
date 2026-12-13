@@ -10,7 +10,8 @@ select_script="${repo}/scripts/ci-select-formulae.sh"
 
 # Temp repo: origin/main has vmctl and vmctl@1.150.0; the working branch adds
 # vmctl@1.152.0 and deletes vmctl@1.150.0.
-new_repo() {
+new_repo()
+{
   tmp="$(mktemp -d)"
   (
     cd "${tmp}" || exit 1
@@ -32,14 +33,16 @@ new_repo() {
 
 run_select() { (cd "${tmp}" && "${select_script}" "$@"); }
 
-test_push_main_plain_only() {
+test_push_main_plain_only()
+{
   new_repo
   local out
   out="$(run_select push main changed)"
   assert_eq "vmctl" "${out}" "output"
 }
 
-test_pr_adds_changed() {
+test_pr_adds_changed()
+{
   new_repo
   local out
   out="$(run_select pull_request feature changed)"
@@ -47,7 +50,8 @@ test_pr_adds_changed() {
 vmctl@1.152.0" "${out}" "output"
 }
 
-test_dispatch_changed_same_as_pr() {
+test_dispatch_changed_same_as_pr()
+{
   new_repo
   local out
   out="$(run_select workflow_dispatch feature changed)"
@@ -55,7 +59,8 @@ test_dispatch_changed_same_as_pr() {
 vmctl@1.152.0" "${out}" "output"
 }
 
-test_dispatch_all() {
+test_dispatch_all()
+{
   new_repo
   local out
   out="$(run_select workflow_dispatch feature all)"

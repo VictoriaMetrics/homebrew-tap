@@ -11,18 +11,21 @@ missing="${repo}/scripts/versioned-missing.sh"
 export VERSIONED_RELEASES_FILE="${here}/fixtures/releases-vm.json"
 pairs="vmctl:vmutils victoriametrics:victoria-metrics"
 
-new_root() {
+new_root()
+{
   root="$(mktemp -d)"
   cp -R "${repo}/versioned" "${root}/versioned"
   mkdir "${root}/Formula"
   export VERSIONED_ROOT="${root}"
 }
 
-run_missing() { # [extra args]
+run_missing()
+{ # [extra args]
   "${missing}" --repo VictoriaMetrics/VictoriaMetrics --pairs "${pairs}" "$@"
 }
 
-test_qualification_rules() {
+test_qualification_rules()
+{
   new_root
   local out
   out="$(run_missing)" || fail "script failed"
@@ -32,7 +35,8 @@ vmctl 1.152.0
 victoriametrics 1.152.0" "${out}" "output"
 }
 
-test_existing_not_listed() {
+test_existing_not_listed()
+{
   new_root
   touch "${root}/Formula/vmctl@1.152.0.rb"
   local out
@@ -42,7 +46,8 @@ victoriametrics 1.110.0
 victoriametrics 1.152.0" "${out}" "output"
 }
 
-test_exclude_respected() {
+test_exclude_respected()
+{
   new_root
   echo 'vmctl@1.110.0 broken test' >>"${root}/versioned/exclude.txt"
   local out
@@ -52,7 +57,8 @@ vmctl 1.152.0
 victoriametrics 1.152.0" "${out}" "output"
 }
 
-test_exclude_version_flag() {
+test_exclude_version_flag()
+{
   new_root
   local out
   out="$(run_missing --exclude-version 1.152.0)" || fail "script failed"
