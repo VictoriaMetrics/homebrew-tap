@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# The functions called in command substitutions return their own status.
+# shellcheck disable=SC2311
 # Generate Formula/<formula>@<version>.rb from versioned/templates/<formula>.rb.tmpl,
 # filling in checksums published next to the upstream release assets.
 #
@@ -15,7 +17,8 @@
 # Mirrors Formulary.class_s for the characters used in our names, without needing brew:
 # capitalise the first letter, drop -, _ or . before a letter or digit and upper-case that
 # character, and turn @ before a digit into AT.
-versioned_class_name() {
+versioned_class_name()
+{
   local s=$1 out="" up=1 i c n
   for ((i = 0; i < ${#s}; i++))
   do
@@ -42,7 +45,7 @@ versioned_class_name() {
         ;;
       *) ;;
     esac
-    if [[ "${up}" = 1 ]]
+    if [[ "${up}" == 1 ]]
     then
       c=$(printf '%s' "${c}" | tr '[:lower:]' '[:upper:]')
       up=0
@@ -52,7 +55,7 @@ versioned_class_name() {
   printf '%s\n' "${out}"
 }
 
-if [[ "${1:-}" = "--source-only" ]]
+if [[ "${1:-}" == "--source-only" ]]
 then
   # shellcheck disable=SC2317
   return 0 2>/dev/null || exit 0
@@ -60,7 +63,8 @@ fi
 
 set -euo pipefail
 
-usage() {
+usage()
+{
   echo "usage: $0 --repo <owner/repo> --prefix <asset-prefix> --formula <name> --version <X.Y.Z> [--regenerate]" >&2
   exit 2
 }
@@ -107,8 +111,8 @@ target="${root}/Formula/${name}.rb"
 
 # An excluded release is never generated; this runs before any network access.
 if [[ -f "${root}/versioned/exclude.txt" ]] &&
-   awk -v n="${name}" '$0 !~ /^[[:space:]]*(#|$)/ && $1 == n { found = 1 } END { exit !found }' \
-   "${root}/versioned/exclude.txt"
+  awk -v n="${name}" '$0 !~ /^[[:space:]]*(#|$)/ && $1 == n { found = 1 } END { exit !found }' \
+    "${root}/versioned/exclude.txt"
 then
   echo "excluded: ${name}" >&2
   exit 0
@@ -120,19 +124,21 @@ fi
 }
 
 # A wrong formula-to-prefix pairing would write another tarball's checksums.
-grep '^ *url ' "${template}" | grep -qF "/${prefix}-" || {
+urls=$(grep '^ *url ' "${template}" || true)
+grep -qF "/${prefix}-" <<<"${urls}" || {
   echo "prefix ${prefix} does not match the url lines of ${template}" >&2
   exit 1
 }
 
-if [[ -e "${target}" ]] && [[ "${regenerate}" = 0 ]]
+if [[ -e "${target}" ]] && [[ "${regenerate}" == 0 ]]
 then
   echo "exists: ${target}" >&2
   exit 0
 fi
 
 # Prints the sha256 of <prefix>-<os>-<arch>-v<version>.tar.gz or fails.
-fetch_sha() {
+fetch_sha()
+{
   local os=$1 arch=$2 tarball sums sha
   tarball="${prefix}-${os}-${arch}-v${version}.tar.gz"
   sums=$(curl -fsSL --retry 3 --retry-all-errors "${base}/v${version}/${prefix}-${os}-${arch}-v${version}_checksums.txt") ||
