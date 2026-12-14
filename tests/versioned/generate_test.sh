@@ -10,14 +10,16 @@ gen="${repo}/scripts/versioned-generate.sh"
 
 export VERSIONED_ASSET_BASE="file://${here}/fixtures/assets"
 
-new_root() {
+new_root()
+{
   root="$(mktemp -d)"
   cp -R "${repo}/versioned" "${root}/versioned"
   mkdir "${root}/Formula"
   export VERSIONED_ROOT="${root}"
 }
 
-generate() { # <formula> <prefix> <version> [extra args]
+generate()
+{ # <formula> <prefix> <version> [extra args]
   local formula=$1 prefix=$2 version=$3
   shift 3
   "${gen}" --repo VictoriaMetrics/VictoriaMetrics --prefix "${prefix}" \
@@ -26,7 +28,8 @@ generate() { # <formula> <prefix> <version> [extra args]
 
 hash_of() { cksum <"$1"; }
 
-test_class_names() {
+test_class_names()
+{
   # shellcheck disable=SC1090
   . "${gen}" --source-only
   local got
@@ -38,7 +41,8 @@ test_class_names() {
   assert_eq VictoriatracesAT0121 "${got}" "victoriatraces"
 }
 
-test_renders_vmctl() {
+test_renders_vmctl()
+{
   new_root
   local out f sha
   out="$(generate vmctl vmutils 1.152.0)" || fail "generator failed"
@@ -64,7 +68,8 @@ test_renders_vmctl() {
     fail "every sha256 line must directly follow a url line"
 }
 
-test_paths_are_per_version() {
+test_paths_are_per_version()
+{
   new_root
   generate victoriametrics victoria-metrics 1.152.0 >/dev/null || fail "generator failed"
   local f="${root}/Formula/victoriametrics@1.152.0.rb"
@@ -74,7 +79,8 @@ test_paths_are_per_version() {
   ! grep -qE 'var\}?/"?victoriametrics-data' "${f}" || fail "bare victoriametrics-data remains"
 }
 
-test_missing_checksum_writes_nothing() {
+test_missing_checksum_writes_nothing()
+{
   new_root
   local rc=0
   generate vmctl vmutils 9.9.9 >/dev/null 2>&1 || rc=$?
@@ -82,7 +88,8 @@ test_missing_checksum_writes_nothing() {
   assert_absent "${root}/Formula/vmctl@9.9.9.rb"
 }
 
-test_prefix_mismatch_rejected() {
+test_prefix_mismatch_rejected()
+{
   new_root
   local rc=0
   generate vmctl victoria-metrics 1.152.0 >/dev/null 2>&1 || rc=$?
@@ -91,7 +98,8 @@ test_prefix_mismatch_rejected() {
   assert_absent "${root}/Formula/victoriametrics@1.152.0.rb"
 }
 
-test_skip_existing() {
+test_skip_existing()
+{
   new_root
   local f="${root}/Formula/vmctl@1.152.0.rb" before after err rc=0
   generate vmctl vmutils 1.152.0 >/dev/null || fail "first run failed"
@@ -107,7 +115,8 @@ test_skip_existing() {
   assert_eq "${before}" "${after}" "regenerated file"
 }
 
-test_excluded_skipped() {
+test_excluded_skipped()
+{
   new_root
   local err rc=0
   printf '# comment\n\nvmctl@1.152.0 cannot pass CI\n' >"${root}/versioned/exclude.txt"
@@ -118,7 +127,8 @@ test_excluded_skipped() {
   generate victoriametrics victoria-metrics 1.152.0 >/dev/null || fail "other formulae must not be affected"
 }
 
-test_override_applied() {
+test_override_applied()
+{
   new_root
   echo 's/vm-native-src-addr/vm-native-dst-addr/' >"${root}/versioned/overrides/vmctl@1.152.0.sed"
   generate vmctl vmutils 1.152.0 >/dev/null || fail "generator failed"
