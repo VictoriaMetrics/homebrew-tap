@@ -1,28 +1,28 @@
 class Vmauth < Formula
   desc "HTTP proxy, auth gateway and load balancer for VictoriaMetrics"
   homepage "https://docs.victoriametrics.com/victoriametrics/vmauth/"
-  version "1.156.0"
+  version "1.159.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/vmutils-darwin-arm64-v#{version}.tar.gz"
-      sha256 "b3d27efed825007a72b49faf6e87e9edad60750f34638e4c12218241d4253b6a"
+      sha256 "32ba26ff32e22fe8221285e1d31672d1b8af59ff39ffc06f25c4b72edcc527d4"
     end
     on_intel do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/vmutils-darwin-amd64-v#{version}.tar.gz"
-      sha256 "3c4cfb38d68f26a06ec400282de6e5c6d5eec8019d8f0921c1577c294d746ae5"
+      sha256 "2ea36da22fba791a1a571b947155d1a95aa3dc47af4e08eeebb511f60ecdf3c1"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/vmutils-linux-arm64-v#{version}.tar.gz"
-      sha256 "1a8e4ed55df2a59d5cd03056213f50d293d4fab029e38dd960597362d92cf176"
+      sha256 "314c108d5858f5c8e1d5c3fa21cfb2fb77594374926ad0a9c646b921cdf26b16"
     end
     on_intel do
       url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v#{version}/vmutils-linux-amd64-v#{version}.tar.gz"
-      sha256 "d71f7f00e07782531000620ec6c2a9d7ec83324f364dd1f36095ab378b5fb43b"
+      sha256 "e1a46285b8336b9f626a4e4291c8dc51d690f69e2dc7405bc6c14ec052c8715b"
     end
   end
 
